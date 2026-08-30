@@ -1,0 +1,7 @@
+.wp-block[data-type="ofnoa/carousel"] .ofnoa-carousel {
+	pointer-events: none;
+}
+
+.wp-block[data-type="ofnoa/carousel"] .components-placeholder {
+	min-height: 120px;
+}

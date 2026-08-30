@@ -1,0 +1,45 @@
+.ofnoa-carousel-admin h1 .dashicons {
+	font-size: 26px;
+	width: 26px;
+	height: 26px;
+	vertical-align: -3px;
+	color: #e63946;
+}
+
+.ofnoa-carousel-builder__presets {
+	margin: 16px 0;
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ofnoa-carousel-builder .form-table th {
+	width: 220px;
+}
+
+#ofnoa-shortcode-output {
+	font-size: 13px;
+	background: #1e1e1e;
+	color: #9cdcfe;
+	direction: ltr;
+	text-align: left;
+}
+
+.ofnoa-carousel-help pre {
+	background: #1e1e1e;
+	color: #9cdcfe;
+	padding: 14px 16px;
+	border-radius: 6px;
+	direction: ltr;
+	text-align: left;
+	overflow-x: auto;
+}
+
+.ofnoa-carousel-help h2 {
+	margin-top: 28px;
+}
+
+#ofnoa-copy-feedback {
+	color: #1a7f37;
+	font-weight: 600;
+}

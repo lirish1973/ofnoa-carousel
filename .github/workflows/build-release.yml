@@ -1,4 +1,10 @@
-﻿name: Build release ZIP
+name: Build release ZIP
+
+# Mirrors the mechanism used by ofnoa-cards / ofnoa-forms: whenever the
+# plugin's own Version header changes on `main`, package a clean ZIP,
+# publish it as a GitHub Release, and update plugin-updates.json so the
+# in-plugin GitHub updater (includes/class-github-updater.php) can offer
+# a real one-click update on every site running an older version.
 
 on:
   push:

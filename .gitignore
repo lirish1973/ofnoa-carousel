@@ -5,7 +5,7 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Dependencies (none required to run the plugin — kept here for tooling only)
+# Dependencies (none required to run the plugin - kept here for tooling only)
 node_modules/
 vendor/
 

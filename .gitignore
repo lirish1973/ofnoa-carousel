@@ -1,0 +1,18 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# Dependencies (none required to run the plugin — kept here for tooling only)
+node_modules/
+vendor/
+
+# Build output
+*.zip
+/build/
+/dist/
+
+# Local environment
+.env

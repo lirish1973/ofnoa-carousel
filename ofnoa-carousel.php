@@ -3,7 +3,7 @@
  * Plugin Name:       Ofnoa Carousel
  * Plugin URI:        https://github.com/lirish1973/ofnoa-carousel
  * Description:       קרוסלת/גריד פוסטים מקצועית ומתקדמת לוורדפרס — תצוגת פוסט בודד, סליידר או גריד, עם עשרות אפשרויות עיצוב, אפקטי Hover, שורטקוד, בלוק גוטנברג, ווידג'ט ותמיכה באלמנטור.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Ofnoa
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Core plugin constants.
  */
-define( 'OFNOA_CAROUSEL_VERSION', '1.0.0' );
+define( 'OFNOA_CAROUSEL_VERSION', '1.1.0' );
 define( 'OFNOA_CAROUSEL_FILE', __FILE__ );
 define( 'OFNOA_CAROUSEL_BASENAME', plugin_basename( __FILE__ ) );
 define( 'OFNOA_CAROUSEL_PATH', plugin_dir_path( __FILE__ ) );

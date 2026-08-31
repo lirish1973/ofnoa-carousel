@@ -257,6 +257,32 @@ class Ofnoa_Carousel_Elementor_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
+			'image_fit',
+			array(
+				'label'     => __( 'מילוי תמונה', 'ofnoa-carousel' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'cover',
+				'options'   => array(
+					'cover'   => __( 'חיתוך למילוי מלא (אותו גודל לכולן)', 'ofnoa-carousel' ),
+					'contain' => __( 'הכלה (ללא חיתוך)', 'ofnoa-carousel' ),
+				),
+				'condition' => array( 'show_image' => 'true' ),
+			)
+		);
+
+		$this->add_control(
+			'image_radius',
+			array(
+				'label'     => __( 'עיגול פינות לתמונה (px)', 'ofnoa-carousel' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 16,
+				'min'       => 0,
+				'max'       => 200,
+				'condition' => array( 'show_image' => 'true' ),
+			)
+		);
+
+		$this->add_control(
 			'excerpt_length',
 			array(
 				'label'     => __( 'אורך תקציר (מילים)', 'ofnoa-carousel' ),
@@ -442,7 +468,7 @@ class Ofnoa_Carousel_Elementor_Widget extends Widget_Base {
 				'underline' => __( 'קו מתחת לכותרת', 'ofnoa-carousel' ),
 			),
 		) );
-		$this->add_control( 'animation_duration', array( 'label' => __( 'משך אנימציה (ms)', 'ofnoa-carousel' ), 'type' => Controls_Manager::NUMBER, 'default' => 450, 'min' => 100, 'max' => 1200 ) );
+		$this->add_control( 'animation_duration', array( 'label' => __( 'משך אנימציה (ms)', 'ofnoa-carousel' ), 'type' => Controls_Manager::NUMBER, 'default' => 550, 'min' => 100, 'max' => 1200 ) );
 
 		$this->end_controls_section();
 	}

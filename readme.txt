@@ -4,7 +4,7 @@ Tags: carousel, slider, posts, grid, blog
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,14 @@ advance). You can switch to "smart" detection (shortcode/block only)
 from the settings screen if you only use the shortcode or block.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: independent corner rounding for images (`image_radius`), separate from the card's own rounding — set high enough (roughly half the image's height) for a fully round thumbnail.
+* New: image fit mode (`image_fit`: cover/contain) — "cover" (default) crops every image to the exact same box size so cards line up neatly; "contain" shows the whole image uncropped.
+* Improved: much smoother animations — fixed a missing transition on the coverflow/cards slider effect (it used to snap instead of animating), switched to a smoother default easing curve with no overshoot, and added rubber-band drag resistance at the first/last slide on non-looping sliders.
+
+= 1.0.1 =
+* Fix: fatal error ("Class Ofnoa_Carousel_Settings not found") on activation, caused by the settings class loading too late relative to the activation hook.
 
 = 1.0.0 =
 * Initial release.

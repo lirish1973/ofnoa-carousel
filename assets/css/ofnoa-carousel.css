@@ -27,13 +27,15 @@
 	--ofnoa-border-w: 0px;
 	--ofnoa-border-c: #e7e8ec;
 	--ofnoa-border-s: solid;
-	--ofnoa-duration: 450ms;
-	--ofnoa-easing: cubic-bezier(.22, 1, .36, 1);
+	--ofnoa-duration: 550ms;
+	--ofnoa-easing: cubic-bezier(.33, 1, .68, 1);
 	--ofnoa-cols: 3;
 	--ofnoa-cols-tablet: 2;
 	--ofnoa-cols-mobile: 1;
 	--ofnoa-shadow: 0 2px 10px rgba(20, 20, 30, .06);
 	--ofnoa-ratio: 4/3;
+	--ofnoa-image-fit: cover;
+	--ofnoa-image-radius: 16px;
 
 	position: relative;
 	box-sizing: border-box;
@@ -91,6 +93,7 @@
 	position: relative;
 	overflow: hidden;
 	aspect-ratio: var(--ofnoa-ratio);
+	border-radius: var(--ofnoa-image-radius);
 	background: #eef0f3;
 }
 
@@ -99,8 +102,9 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: var(--ofnoa-image-fit);
 	transition: transform calc(var(--ofnoa-duration) * 1.4) var(--ofnoa-easing);
+	will-change: transform;
 }
 
 .ofnoa-card__image--placeholder {
@@ -333,6 +337,11 @@
 .ofnoa-carousel__slide {
 	flex: 0 0 calc((100% - (var(--ofnoa-cols) - 1) * var(--ofnoa-gap)) / var(--ofnoa-cols));
 	max-width: calc((100% - (var(--ofnoa-cols) - 1) * var(--ofnoa-gap)) / var(--ofnoa-cols));
+	/* Without this, the per-slide scale/translateY set inline by the
+	   coverflow/cards depth effect (see ofnoa-carousel.js) would snap
+	   instantly instead of animating in step with the track. */
+	transition: transform var(--ofnoa-duration) var(--ofnoa-easing),
+		opacity var(--ofnoa-duration) var(--ofnoa-easing);
 }
 
 .ofnoa-carousel__slide.is-cloned {
@@ -587,6 +596,11 @@
 	aspect-ratio: auto;
 	height: 100%;
 	min-height: 320px;
+	/* Split hero: image sits flush against the content column, so its own
+	   corner rounding is reset — the outer shape already follows the card's
+	   overflow:hidden + border-radius, and rounding the inner edge here
+	   (against the text) would look like a stray notch. */
+	border-radius: 0;
 }
 
 .ofnoa-card--hero.ofnoa-card--split .ofnoa-card__content {

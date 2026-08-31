@@ -98,6 +98,11 @@
 					{ label: '3:4', value: '3:4' },
 					{ label: __( 'אוטומטי', 'ofnoa-carousel' ), value: 'auto' },
 				], set( 'image_ratio' ) ),
+				select( __( 'מילוי תמונה', 'ofnoa-carousel' ), attributes.image_fit, [
+					{ label: __( 'חיתוך למילוי מלא (אותו גודל לכולן)', 'ofnoa-carousel' ), value: 'cover' },
+					{ label: __( 'הכלה (ללא חיתוך)', 'ofnoa-carousel' ), value: 'contain' },
+				], set( 'image_fit' ) ),
+				number( __( 'עיגול פינות לתמונה (px)', 'ofnoa-carousel' ), attributes.image_radius, set( 'image_radius' ), 0, 200 ),
 				toggle( __( 'הצג קטגוריה', 'ofnoa-carousel' ), attributes.show_category, set( 'show_category' ) ),
 				toggle( __( 'הצג כותרת', 'ofnoa-carousel' ), attributes.show_title, set( 'show_title' ) ),
 				select( __( 'תגית כותרת', 'ofnoa-carousel' ), attributes.title_tag, [ 'h2', 'h3', 'h4', 'h5', 'h6' ].map( function ( t ) {

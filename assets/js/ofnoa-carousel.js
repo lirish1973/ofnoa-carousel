@@ -186,8 +186,8 @@
 		}
 
 		function setTransition( on ) {
-			var duration = getComputedStyle( root ).getPropertyValue( '--ofnoa-duration' ).trim() || '450ms';
-			var easing = getComputedStyle( root ).getPropertyValue( '--ofnoa-easing' ).trim() || 'ease';
+			var duration = getComputedStyle( root ).getPropertyValue( '--ofnoa-duration' ).trim() || '550ms';
+			var easing = getComputedStyle( root ).getPropertyValue( '--ofnoa-easing' ).trim() || 'cubic-bezier(.33,1,.68,1)';
 			track.style.transition = on ? ( 'transform ' + duration + ' ' + easing ) : 'none';
 		}
 
@@ -392,7 +392,23 @@
 			}
 			var x = event.touches ? event.touches[ 0 ].clientX : event.clientX;
 			dragDeltaX = x - dragStartX;
-			track.style.transform = 'translateX(' + ( baseOffset + dragDeltaX ) + 'px)';
+
+			var visual = baseOffset + dragDeltaX;
+
+			// Non-looping sliders: add rubber-band resistance past the first/
+			// last slide instead of a hard 1:1 drag, so hitting the edge
+			// feels smooth rather than an abrupt stop-and-snap-back.
+			if ( ! loop ) {
+				var maxOffset = 0;
+				var minOffset = -( track.scrollWidth - viewport.clientWidth );
+				if ( visual > maxOffset ) {
+					visual = maxOffset + ( visual - maxOffset ) * 0.35;
+				} else if ( visual < minOffset ) {
+					visual = minOffset + ( visual - minOffset ) * 0.35;
+				}
+			}
+
+			track.style.transform = 'translateX(' + visual + 'px)';
 		}
 
 		function onPointerUp() {

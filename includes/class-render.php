@@ -58,6 +58,8 @@ class Ofnoa_Carousel_Render {
 			'show_image'        => true,
 			'image_size'        => 'large',
 			'image_ratio'       => '4:3',          // 16:9 | 4:3 | 1:1 | 3:4 | auto
+			'image_fit'         => 'cover',        // cover | contain — how the image fills its (uniform) box
+			'image_radius'      => 16,             // px — corner rounding for the image itself, independent of the card
 			'show_category'     => true,
 			'category_limit'    => 1,
 			'show_title'        => true,
@@ -97,8 +99,8 @@ class Ofnoa_Carousel_Render {
 			'card_border_style' => 'solid',
 			'card_shadow'       => 'soft',          // none | soft | medium | strong
 			'hover_effect'      => 'lift',          // none | lift | zoom-image | overlay-fade | reveal-content | glow | underline
-			'animation_duration' => 450,
-			'animation_easing'  => 'cubic-bezier(.22,1,.36,1)',
+			'animation_duration' => 550,
+			'animation_easing'  => 'cubic-bezier(.33,1,.68,1)', // smooth ease-out, no overshoot/bounce
 
 			/* ---------------- Slider ---------------- */
 			'columns'           => 3,
@@ -166,7 +168,11 @@ class Ofnoa_Carousel_Render {
 			$atts[ $key ] = self::to_bool( $atts[ $key ] );
 		}
 
-		foreach ( array( 'posts_per_page', 'category_limit', 'title_length', 'excerpt_length', 'words_per_minute', 'offset', 'columns', 'columns_tablet', 'columns_mobile', 'autoplay_speed', 'title_size', 'title_weight', 'excerpt_size', 'gap', 'card_padding', 'border_radius', 'card_border_width', 'animation_duration' ) as $key ) {
+		if ( ! in_array( $atts['image_fit'], array( 'cover', 'contain' ), true ) ) {
+			$atts['image_fit'] = 'cover';
+		}
+
+		foreach ( array( 'posts_per_page', 'category_limit', 'title_length', 'excerpt_length', 'words_per_minute', 'offset', 'columns', 'columns_tablet', 'columns_mobile', 'autoplay_speed', 'title_size', 'title_weight', 'excerpt_size', 'gap', 'card_padding', 'border_radius', 'card_border_width', 'animation_duration', 'image_radius' ) as $key ) {
 			$atts[ $key ] = intval( $atts[ $key ] );
 		}
 
@@ -282,6 +288,8 @@ class Ofnoa_Carousel_Render {
 			'--ofnoa-cols-mobile' => intval( $atts['columns_mobile'] ),
 			'--ofnoa-shadow'      => self::shadow_value( $atts['card_shadow'] ),
 			'--ofnoa-ratio'       => self::ratio_value( $atts['image_ratio'] ),
+			'--ofnoa-image-fit'    => $atts['image_fit'],
+			'--ofnoa-image-radius' => $atts['image_radius'] . 'px',
 		);
 
 		$pairs = array();

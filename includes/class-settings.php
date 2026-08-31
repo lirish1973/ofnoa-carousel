@@ -34,6 +34,8 @@ class Ofnoa_Carousel_Settings {
 			'color_accent'        => '#e63946',
 			'color_button_text'   => '#ffffff',
 			'font_family'         => 'inherit',
+			'image_fit'           => 'cover',
+			'image_radius'        => 16,
 			'border_radius'       => 16,
 			'card_shadow'         => 'soft',
 			'hover_effect'        => 'lift',
@@ -118,6 +120,8 @@ class Ofnoa_Carousel_Settings {
 		}
 
 		$clean['font_family']   = isset( $input['font_family'] ) ? sanitize_text_field( $input['font_family'] ) : $defaults['font_family'];
+		$clean['image_fit']     = isset( $input['image_fit'] ) && in_array( $input['image_fit'], array( 'cover', 'contain' ), true ) ? $input['image_fit'] : $defaults['image_fit'];
+		$clean['image_radius']  = isset( $input['image_radius'] ) ? max( 0, intval( $input['image_radius'] ) ) : $defaults['image_radius'];
 		$clean['border_radius'] = isset( $input['border_radius'] ) ? max( 0, intval( $input['border_radius'] ) ) : $defaults['border_radius'];
 		$clean['gap']           = isset( $input['gap'] ) ? max( 0, intval( $input['gap'] ) ) : $defaults['gap'];
 
@@ -237,6 +241,24 @@ class Ofnoa_Carousel_Settings {
 						<input type="text" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[font_family]" value="<?php echo esc_attr( 'inherit' === $settings['font_family'] ? '' : $settings['font_family'] ); ?>" placeholder="<?php esc_attr_e( 'ריק = פונט התבנית', 'ofnoa-carousel' ); ?>" class="regular-text">
 					</td>
 				</tr>
+				<tr><th colspan="2"><h2><?php esc_html_e( 'תמונות', 'ofnoa-carousel' ); ?></h2></th></tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'עיגול פינות לתמונה (px)', 'ofnoa-carousel' ); ?></th>
+					<td>
+						<input type="number" min="0" max="200" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[image_radius]" value="<?php echo esc_attr( $settings['image_radius'] ); ?>">
+						<p class="description"><?php esc_html_e( 'עיגול עצמאי לתמונה, בנפרד מעיגול הפינות של הכרטיס. ערך גבוה מספיק (למשל מחצית מגובה התמונה) ייצור תמונה עגולה לגמרי.', 'ofnoa-carousel' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'מילוי תמונה', 'ofnoa-carousel' ); ?></th>
+					<td>
+						<select name="<?php echo esc_attr( self::OPTION_KEY ); ?>[image_fit]">
+							<option value="cover" <?php selected( $settings['image_fit'], 'cover' ); ?>><?php esc_html_e( 'חיתוך למילוי מלא (כל התמונות באותו גודל בדיוק)', 'ofnoa-carousel' ); ?></option>
+							<option value="contain" <?php selected( $settings['image_fit'], 'contain' ); ?>><?php esc_html_e( 'הכלה (התמונה כולה מוצגת, ללא חיתוך)', 'ofnoa-carousel' ); ?></option>
+						</select>
+					</td>
+				</tr>
+				<tr><th colspan="2"><h2><?php esc_html_e( 'כרטיס', 'ofnoa-carousel' ); ?></h2></th></tr>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'עיגול פינות (px)', 'ofnoa-carousel' ); ?></th>
 					<td><input type="number" min="0" max="60" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[border_radius]" value="<?php echo esc_attr( $settings['border_radius'] ); ?>"></td>

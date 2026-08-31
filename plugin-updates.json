@@ -1,8 +1,8 @@
 {
   "name": "Ofnoa Carousel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "homepage": "https://github.com/lirish1973/ofnoa-carousel",
-  "download_url": "https://github.com/lirish1973/ofnoa-carousel/releases/download/v1.0.0/ofnoa-carousel-1.0.0.zip",
+  "download_url": "https://github.com/lirish1973/ofnoa-carousel/releases/download/v1.1.0/ofnoa-carousel-1.1.0.zip",
   "tested": "6.6",
   "requires_php": "7.4",
   "description": "<p>קרוסלת/גריד פוסטים מקצועית — פוסט בודד, סליידר או גריד, עם עשרות אפשרויות עיצוב ואפקטי Hover.</p>",
